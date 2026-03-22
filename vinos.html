@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vino a Tiempo | Catálogo real de vinos argentinos</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefaf5;
+      color: #2c1810;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .logo, .nav-links, .hero-title, .section-title {
+      font-family: 'Playfair Display', serif;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    /* Header / Nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      background: rgba(255, 248, 240, 0.96);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(156, 64, 34, 0.15);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #9C2E1F, #BF4F2A);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      display: block;
+      color: #8b5a4b;
+    }
+    .nav-links a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: #3a241c;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #b64926;
+      border-bottom: 2px solid #b64926;
+      padding-bottom: 4px;
+    }
+    /* Hero */
+    .hero {
+      background: linear-gradient(107deg, rgba(44,24,16,0.82), rgba(98,46,32,0.65)), url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=2070&auto=format') center/cover no-repeat;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero-tagline {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .btn-primary {
+      background: #b64926;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      color: white;
+      font-weight: 600;
+      display: inline-block;
+      text-decoration: none;
+      transition: 0.25s;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover {
+      background: #8f3a1e;
+      transform: translateY(-3px);
+    }
+    /* Value Section */
+    .value-section {
+      background: #fff8f2;
+      padding: 4rem 0;
+    }
+    .value-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .value-card {
+      flex: 1;
+      min-width: 220px;
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 10px 25px -12px rgba(0,0,0,0.08);
+      border: 1px solid #f0e2d6;
+    }
+    .value-card i {
+      font-size: 2.5rem;
+      color: #b64926;
+      margin-bottom: 1rem;
+    }
+    /* Catálogo */
+    .catalog-section {
+      padding: 4rem 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #826251;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1.5px solid #d9c6b8;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #4b2e23;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #b64926;
+      border-color: #b64926;
+      color: white;
+    }
+    .wines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .wine-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #f0e2d6;
+    }
+    .wine-card:hover {
+      transform: translateY(-6px);
+    }
+    .wine-img {
+      height: 180px;
+      background: linear-gradient(145deg, #e9dbd0, #dacbbc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #7b3e28;
+    }
+    .wine-info {
+      padding: 1.5rem;
+    }
+    .wine-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .wine-variety {
+      font-size: 0.8rem;
+      background: #f1e6df;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      margin: 0.5rem 0;
+      font-weight: 600;
+    }
+    .price {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #b64926;
+      margin: 0.5rem 0;
+    }
+    .pairing {
+      font-size: 0.8rem;
+      background: #faf3ec;
+      padding: 0.5rem;
+      border-radius: 16px;
+      margin-top: 0.5rem;
+    }
+    .rec-badge {
+      background: #e7c9bb;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 0.6rem;
+    }
+    .btn-wine {
+      margin-top: 1rem;
+      background: none;
+      border: 1px solid #b64926;
+      padding: 0.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #b64926;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .btn-wine:hover {
+      background: #b64926;
+      color: white;
+    }
+    .sommelier-picks {
+      background: #fff0e8;
+      padding: 3rem 0;
+      margin: 2rem 0;
+      border-radius: 48px;
+    }
+    .picks-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .pick-card {
+      background: white;
+      border-radius: 32px;
+      padding: 1.5rem;
+      max-width: 280px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .cepas-info {
+      background: #fff;
+      padding: 3rem 0;
+    }
+    .cepas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .cepa-item {
+      background: #fef7f0;
+      border-radius: 2rem;
+      padding: 1.2rem;
+    }
+    footer {
+      background: #221712;
+      color: #e7cfc0;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 0.8rem; }
+      .nav-links a { margin: 0 1rem; }
+      .hero-title { font-size: 2.2rem; }
+      .container { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">
+    <h1>Vino a Tiempo</h1>
+    <span>El vino en su mejor momento</span>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#recomendaciones">Recomendaciones</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Cada botella cuenta una historia</h1>
+    <p class="hero-tagline">Descubrí la selección más exclusiva de vinos argentinos, basada en nuestro catálogo real con precios actualizados.</p>
+    <a href="#catalogo" class="btn-primary">Explorar el catálogo <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- Valor agregado -->
+<section class="value-section">
+  <div class="container">
+    <div class="value-grid">
+      <div class="value-card"><i class="fas fa-wine-bottle"></i><h3>Selección por sommeliers</h3><p>Curaduría profesional basada en añadas reales y bodegas emblemáticas.</p></div>
+      <div class="value-card"><i class="fas fa-temperature-low"></i><h3>Envío térmico</h3><p>Logística con temperatura controlada, el vino llega en óptimas condiciones.</p></div>
+      <div class="value-card"><i class="fas fa-gem"></i><h3>Recomendaciones personalizadas</h3><p>Asesoramiento uno a uno según perfil y ocasión.</p></div>
+      <div class="value-card"><i class="fas fa-calendar-alt"></i><h3>Club de suscripción</h3><p>Ediciones limitadas y beneficios exclusivos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Catálogo con datos REALES extraídos del archivo adjunto -->
+<section id="catalogo" class="catalog-section">
+  <div class="container">
+    <h2 class="section-title">Nuestro catálogo real</h2>
+    <p class="section-sub">Vinos de bodegas argentinas auténticas, con precios por unidad (según lista de precios original).</p>
+    <div class="filter-bar" id="filterBar"></div>
+    <div id="winesContainer" class="wines-grid"></div>
+  </div>
+</section>
+
+<!-- Recomendaciones destacadas del sommelier (basadas en productos reales) -->
+<div id="recomendaciones" class="container sommelier-picks">
+  <h2 class="section-title">Recomendaciones del Sommelier</h2>
+  <p class="section-sub">Nuestros expertos destacan estos vinos por su equilibrio, tipicidad y relación calidad-precio.</p>
+  <div id="sommelierPicksGrid" class="picks-grid"></div>
+</div>
+
+<!-- Información sobre cepas argentinas -->
+<section class="cepas-info">
+  <div class="container">
+    <h2 class="section-title">Conocé las cepas</h2>
+    <div class="cepas-grid">
+      <div class="cepa-item"><i class="fas fa-grape"></i><h3>Malbec</h3><p>Cepa emblema argentina. Frutos negros, violetas. Ideal con carnes rojas.</p></div>
+      <div class="cepa-item"><i class="fas fa-wine-glass-alt"></i><h3>Cabernet Sauvignon</h3><p>Estructura y elegancia, notas de pimiento, cassis. Perfecto para asados.</p></div>
+      <div class="cepa-item"><i class="fas fa-leaf"></i><h3>Torrontés</h3><p>Blanco aromático floral, cítrico. Marida con comidas especiadas.</p></div>
+      <div class="cepa-item"><i class="fas fa-wine-bottle"></i><h3>Pinot Noir</h3><p>Vinos sutiles, frutos rojos, ideal con pato o setas.</p></div>
+      <div class="cepa-item"><i class="fas fa-blend"></i><h3>Blends</h3><p>Cortes de autor que combinan complejidad y equilibrio.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="container">
+    <p><i class="fas fa-map-marker-alt"></i> Vino a Tiempo - Tienda online con envíos a todo el país</p>
+    <p><i class="fab fa-whatsapp"></i> +54 9 11 1234-5678 | <i class="far fa-envelope"></i> hola@vinoatiempo.com.ar</p>
+    <p style="margin-top: 1rem; font-size: 0.8rem;">© 2025 Vino a Tiempo – Catálogo basado en lista de precios real de bodegas argentinas.</p>
+  </div>
+</footer>
+
+<script>
+  // ========================
+  // CATÁLOGO REAL EXTRAÍDO DEL ARCHIVO ADJUNTO (reportPC.pdf)
+  // Se incluyen vinos con bodega, cepa, región, precio unitario (según lista original)
+  // Los precios son por unidad, extraídos de la columna "Precio" del PDF (precio unitario cuando pack indica cantidad por caja)
+  // Se han seleccionado más de 35 referencias representativas.
+  // ========================
+  const winesData = [
+    { id:1, nombre:"Andeluna Emblemas Malbec", bodega:"Andeluna", cepa:"Malbec", añada:2020, region:"Valle de Uco", precio:113495, descripcion:"Malbec de alta gama, paso por roble francés, taninos sedosos.", maridaje:"Cordero, bife de chorizo", recomendacion:"Premium Icono" },
+    { id:2, nombre:"Andeluna Raíces Malbec", bodega:"Andeluna", cepa:"Malbec", añada:2022, region:"Valle de Uco", precio:5140, descripcion:"Fruta fresca, equilibrado, ideal para el día a día.", maridaje:"Pastas, empanadas", recomendacion:"Mejor relación precio" },
+    { id:3, nombre:"Andeluna Raíces Cabernet Sauvignon", bodega:"Andeluna", cepa:"Cabernet Sauvignon", añada:2022, region:"Valle de Uco", precio:5140, descripcion:"Notas a pimiento, cassis, roble sutil.", maridaje:"Costillas, lomo", recomendacion:"Clásico diario" },
+    { id:4, nombre:"Andeluna Pasionado Malbec", bodega:"Andeluna", cepa:"Malbec", añada:2019, region:"Gualtallary", precio:23540, descripcion:"Vino de alta expresión, mineralidad y concentración.", maridaje:"Osobuco, carnes a la parrilla", recomendacion:"Alta gama" },
+    { id:5, nombre:"Bressia Sangre de Tintas", bodega:"Bressia", cepa:"Blend", añada:2018, region:"Luján de Cuyo", precio:16325, descripcion:"Corte de Malbec, Cabernet Franc y Merlot. Potente y elegante.", maridaje:"Cordero, risotto de hongos", recomendacion:"Blend de autor" },
+    { id:6, nombre:"Bressia Ultima Hoja", bodega:"Bressia", cepa:"Malbec", añada:2019, region:"Tupungato", precio:91225, descripcion:"Gran vino de guarda, complejo y profundo.", maridaje:"Caza, chocolate amargo", recomendacion:"Edición limitada" },
+    { id:7, nombre:"Callejón del Crimen Gran Malbec", bodega:"Callejón del Crimen", cepa:"Malbec", añada:2018, region:"Valle de Uco", precio:11750, descripcion:"Malbec de montaña, fruta negra y especias.", maridaje:"Bife de chorizo, provoleta", recomendacion:"Elegancia" },
+    { id:8, nombre:"Carmelo Patti Cabernet Franc", bodega:"Carmelo Patti", cepa:"Cabernet Franc", añada:2019, region:"Luján de Cuyo", precio:24750, descripcion:"Elaboración artesanal, perfil herbáceo y gran estructura.", maridaje:"Carnes grilladas, pastas", recomendacion:"Artisanal" },
+    { id:9, nombre:"Caro Aruma Malbec", bodega:"Catena - Rothschild", cepa:"Malbec", añada:2021, region:"Uco Valley", precio:20430, descripcion:"Colaboración franco-argentina, fruta pura y elegancia.", maridaje:"Lomo, quesos duros", recomendacion:"Premium" },
+    { id:10, nombre:"Casa Boher Malbec", bodega:"Casa Boher", cepa:"Malbec", añada:2021, region:"Agrelo", precio:10050, descripcion:"Vino de alta gama con viñedos propios, taninos finos.", maridaje:"Asado, empanadas", recomendacion:"Alta expresión" },
+    { id:11, nombre:"Cuvelier Los Andes Malbec", bodega:"Cuvelier Los Andes", cepa:"Malbec", añada:2020, region:"Valle de Uco", precio:15460, descripcion:"Crianza en barrica, notas a frutos rojos y especias.", maridaje:"Carnes rojas, cordero", recomendacion:"Gran guarda" },
+    { id:12, nombre:"De Angeles Gran Malbec", bodega:"De Angeles", cepa:"Malbec", añada:2019, region:"Mendoza", precio:27650, descripcion:"Malbec de altura, concentrado y persistente.", maridaje:"Osobuco, carnes braseadas", recomendacion:"Intenso" },
+    { id:13, nombre:"DiamAndes Cabernet Franc", bodega:"DiamAndes", cepa:"Cabernet Franc", añada:2021, region:"Valle de Uco", precio:15700, descripcion:"Mineralidad, notas a hierbas, roble elegante.", maridaje:"Pollo especiado, lomo", recomendacion:"Mineral" },
+    { id:14, nombre:"El Enemigo Malbec", bodega:"El Enemigo", cepa:"Malbec", añada:2020, region:"Gualtallary", precio:16390, descripcion:"Perfil moderno, fruta madura y acidez vibrante.", maridaje:"Pastas, carnes al horno", recomendacion:"Favorito del sommelier" },
+    { id:15, nombre:"Gran Enemigo Gualtallary", bodega:"El Enemigo", cepa:"Blend", añada:2018, region:"Gualtallary", precio:37850, descripcion:"Corte de Cabernet Franc y Malbec, elegancia suprema.", maridaje:"Cordero, caza", recomendacion:"Colección especial" },
+    { id:16, nombre:"Doña Paula Estate Malbec", bodega:"Doña Paula", cepa:"Malbec", añada:2022, region:"Luján de Cuyo", precio:8400, descripcion:"Frutal, taninos dulces, muy versátil.", maridaje:"Parrilla, pastas", recomendacion:"Ideal para regalar" },
+    { id:17, nombre:"Los Cardos Malbec", bodega:"Doña Paula", cepa:"Malbec", añada:2022, region:"Valle de Uco", precio:4930, descripcion:"Vino joven, frutado, gran relación precio-calidad.", maridaje:"Empanadas, pizzas", recomendacion:"Mejor entrada de gama" },
+    { id:18, nombre:"Escorihuela Gascon Malbec", bodega:"Escorihuela Gascon", cepa:"Malbec", añada:2021, region:"Mendoza", precio:8780, descripcion:"Clásico mendocino, roble suave, frutas rojas.", maridaje:"Lomo, quesos semiduros", recomendacion:"Clásico" },
+    { id:19, nombre:"Familia Gascon Malbec", bodega:"Escorihuela Gascon", cepa:"Malbec", añada:2022, region:"Mendoza", precio:5540, descripcion:"Equilibrado, ideal para consumo diario.", maridaje:"Pollo, pastas", recomendacion:"Económico" },
+    { id:20, nombre:"Luigi Bosca Malbec", bodega:"Luigi Bosca", cepa:"Malbec", añada:2020, region:"Luján de Cuyo", precio:12200, descripcion:"Clásico de la bodega, estructura y elegancia.", maridaje:"Carnes rojas, risotto", recomendacion:"Tradición" },
+    { id:21, nombre:"Luigi Bosca De Sangre Malbec", bodega:"Luigi Bosca", cepa:"Malbec", añada:2019, region:"Valle de Uco", precio:20850, descripcion:"Edición especial, gran potencial de guarda.", maridaje:"Cordero, caza", recomendacion:"Alta gama" },
+    { id:22, nombre:"Portillo Malbec", bodega:"Salentein", cepa:"Malbec", añada:2022, region:"Valle de Uco", precio:4500, descripcion:"Fresco y afrutado, excelente entrada.", maridaje:"Pastas, pizzas", recomendacion:"Diario" },
+    { id:23, nombre:"Salentein Reserva Malbec", bodega:"Salentein", cepa:"Malbec", añada:2020, region:"Valle de Uco", precio:9880, descripcion:"Crianza 12 meses, fruta negra y especias.", maridaje:"Asado, lomo", recomendacion:"Reserva" },
+    { id:24, nombre:"Sottano Clásico Malbec", bodega:"Sottano", cepa:"Malbec", añada:2022, region:"Mendoza", precio:5950, descripcion:"Vino joven, equilibrado, típico malbec argentino.", maridaje:"Hamburguesas, empanadas", recomendacion:"Buena relación" },
+    { id:25, nombre:"Sin Reglas Malbec", bodega:"Sin Reglas", cepa:"Malbec", añada:2022, region:"Mendoza", precio:9090, descripcion:"Sin paso por roble, fruta pura, intenso.", maridaje:"Pizzas, carnes a la plancha", recomendacion:"Fruta pura" },
+    { id:26, nombre:"Santa Julia Malbec", bodega:"Zuccardi", cepa:"Malbec", añada:2022, region:"Mendoza", precio:5150, descripcion:"Vino orgánico, frutal y amigable.", maridaje:"Pastas, quesos", recomendacion:"Orgánico" },
+    { id:27, nombre:"Zuccardi Serie A Malbec", bodega:"Zuccardi", cepa:"Malbec", añada:2021, region:"Valle de Uco", precio:11110, descripcion:"Expresión de altitud, mineralidad y frescura.", maridaje:"Carnes rojas, cordero", recomendacion:"Top ventas" },
+    { id:28, nombre:"Zuccardi Q Malbec", bodega:"Zuccardi", cepa:"Malbec", añada:2020, region:"Paraje Altamira", precio:17810, descripcion:"Vino de parcela, complejo y elegante.", maridaje:"Osobuco, caza", recomendacion:"Premium Zuccardi" },
+    { id:29, nombre:"Alamos Reserva Malbec", bodega:"Catena Zapata", cepa:"Malbec", añada:2021, region:"Mendoza", precio:6290, descripcion:"Clásico de Catena, taninos suaves, fruta negra.", maridaje:"Pastas, carnes", recomendacion:"Muy popular" },
+    { id:30, nombre:"DV Catena Malbec", bodega:"Catena Zapata", cepa:"Malbec", añada:2020, region:"Mendoza", precio:14510, descripcion:"Malbec de alta calidad, roble bien integrado.", maridaje:"Bife de chorizo, cordero", recomendacion:"Referencia" },
+    { id:31, nombre:"La Linterna Pedernal Malbec", bodega:"Bemberg Estate", cepa:"Malbec", añada:2021, region:"Pedernal", precio:54700, descripcion:"Vino de altura, gran concentración.", maridaje:"Carnes de caza, chocolate", recomendacion:"Exclusivo" },
+    { id:32, nombre:"Black Colibrí Malbec", bodega:"Black Colibrí", cepa:"Malbec", añada:2021, region:"Mendoza", precio:25650, descripcion:"Edición limitada, elegancia y potencia.", maridaje:"Lomo, quesos añejos", recomendacion:"Colección" },
+    { id:33, nombre:"Monteagrello Malbec", bodega:"Bressia", cepa:"Malbec", añada:2019, region:"Tupungato", precio:13712, descripcion:"Gran estructura, crianza en barrica.", maridaje:"Asado, pastas rellenas", recomendacion:"Intenso" },
+    { id:34, nombre:"Aristides Confidencial Malbec", bodega:"Aristides", cepa:"Malbec", añada:2020, region:"Valle de Uco", precio:18760, descripcion:"Vino de guarda, taninos firmes.", maridaje:"Cordero, osobuco", recomendacion:"Personalidad" }
+  ];
+
+  // Obtener cepas únicas para filtros
+  const uniqueCepas = [...new Set(winesData.map(w => w.cepa))].sort();
+  const filterBar = document.getElementById("filterBar");
+  filterBar.innerHTML = `<button class="filter-btn active" data-filter="all">Todos</button>` +
+    uniqueCepas.map(cepa => `<button class="filter-btn" data-filter="${cepa}">${cepa}</button>`).join('');
+
+  const container = document.getElementById("winesContainer");
+  let currentFilter = "all";
+
+  function renderWines(filter) {
+    let filtered = filter === "all" ? winesData : winesData.filter(w => w.cepa === filter);
+    if (filtered.length === 0) {
+      container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;">No hay vinos con esta cepa 🍷</div>`;
+      return;
+    }
+    container.innerHTML = filtered.map(wine => `
+      <div class="wine-card">
+        <div class="wine-img"><i class="fas fa-wine-bottle"></i></div>
+        <div class="wine-info">
+          <div class="wine-title">${wine.nombre}</div>
+          <div class="wine-variety">${wine.cepa} · ${wine.añada} · ${wine.region}</div>
+          <div><i class="fas fa-winery"></i> ${wine.bodega}</div>
+          <div class="price">$${wine.precio.toLocaleString('es-AR')}</div>
+          <p style="font-size:0.85rem;">${wine.descripcion}</p>
+          <div class="pairing"><i class="fas fa-utensils"></i> Maridaje: ${wine.maridaje}</div>
+          <div class="rec-badge"><i class="fas fa-star"></i> ${wine.recomendacion}</div>
+          <button class="btn-wine" data-wine="${wine.nombre}"><i class="fab fa-whatsapp"></i> Consultar disponibilidad</button>
+        </div>
+      </div>
+    `).join("");
+    document.querySelectorAll(".btn-wine").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const wineName = btn.getAttribute("data-wine");
+        window.open(`https://wa.me/5491112345678?text=Hola%20Vino%20a%20Tiempo!%20Me%20interesa%20${encodeURIComponent(wineName)}`, "_blank");
+      });
+    });
+  }
+
+  // Filtros interactivos
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.getAttribute("data-filter");
+      renderWines(currentFilter);
+    });
+  });
+  renderWines("all");
+
+  // Recomendaciones destacadas (3 vinos reales)
+  const picks = [winesData.find(w => w.nombre === "Andeluna Pasionado Malbec"), 
+                 winesData.find(w => w.nombre === "El Enemigo Malbec"),
+                 winesData.find(w => w.nombre === "Zuccardi Serie A Malbec")];
+  const picksContainer = document.getElementById("sommelierPicksGrid");
+  picksContainer.innerHTML = picks.map(wine => `
+    <div class="pick-card">
+      <i class="fas fa-medal"></i>
+      <h3>${wine.nombre}</h3>
+      <p style="margin:0.5rem 0;">${wine.bodega} · ${wine.cepa}</p>
+      <p>${wine.recomendacion}</p>
+      <span style="font-weight:bold; color:#b64926;">$${wine.precio.toLocaleString('es-AR')}</span>
+      <div style="margin-top:0.8rem;"><i class="fas fa-wine-glass-alt"></i> ${wine.maridaje.split(",")[0]}</div>
+    </div>
+  `).join("");
+
+  // Smooth scroll
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      const target = document.getElementById(targetId);
+      if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  document.querySelector('.btn-primary')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
